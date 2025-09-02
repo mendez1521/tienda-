@@ -1,0 +1,36 @@
+.contenedor-creadoras {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: #fdfdfd;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  font-family: 'Arial', sans-serif;
+}
+
+.contenedor-creadoras h2,
+.contenedor-creadoras h3 {
+  color: #222;
+  margin-top: 1.5rem;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 0.3rem;
+}
+
+.contenedor-creadoras p,
+.contenedor-creadoras ul {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.contenedor-creadoras ul {
+  list-style: square inside;
+  padding-left: 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #111;
+  color: white;
+  margin-top: 2rem;
+}

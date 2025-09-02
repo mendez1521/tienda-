@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación de las Creadoras</title>
+  
+  <!-- Enlace Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="css.js/estilos.css"/>
+  <link rel="stylesheet" href="css.js/creadores.css"/>
+  
+  <style>
+    /* Estilos específicos para la sección creadoras */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      margin: 0; padding: 0;
+    }
+    header {
+      background: #222;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    header .logo img {
+      height: 50px;
+      border-radius: 8px;
+    }
+    .menu-btn {
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+      color: white;
+      display: none; /* oculto en desktop */
+    }
+    nav.menu-desplegable ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav.menu-desplegable ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    nav.menu-desplegable ul li a:hover,
+    nav.menu-desplegable ul li a.active {
+      background-color: #444;
+    }
+    main.contenedor-creadoras {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    main.contenedor-creadoras h2,
+    main.contenedor-creadoras h3 {
+      color: #222;
+      margin-bottom: 1rem;
+    }
+    .presentacion p,
+    .vision p,
+    .valores ul,
+    .biografia ul {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .valores ul,
+    .biografia ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .valores ul li,
+    .biografia ul li {
+      margin-bottom: 0.7rem;
+      padding-left: 25px;
+      position: relative;
+      color: #555;
+    }
+    .valores ul li::before {
+      content: "\f058"; /* check circle icon */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #28a745;
+    }
+    .biografia ul li::before {
+      content: "\f15c"; /* book icon */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #007bff;
+    }
+
+    /* NUEVA SECCIÓN: Fotos de las creadoras */
+    .fotos-creadoras {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .foto-creadora {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+      max-width: 280px;
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .foto-creadora:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgb(0 0 0 / 0.2);
+    }
+    .foto-creadora img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #222;
+      margin-bottom: 1rem;
+    }
+    .foto-creadora h4 {
+      margin: 0.5rem 0;
+      font-size: 1.2rem;
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .foto-creadora p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+    /* Responsive menu */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+      nav.menu-desplegable {
+        display: none;
+        flex-direction: column;
+        background-color: #222;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        border-radius: 0 0 0 8px;
+      }
+      nav.menu-desplegable.abierto {
+        display: flex;
+      }
+      nav.menu-desplegable ul {
+        flex-direction: column;
+        gap: 0;
+      }
+      nav.menu-desplegable ul li a {
+        padding: 1rem;
+        border-bottom: 1px solid #444;
+      }
+      main.contenedor-creadoras {
+        padding: 1rem;
+      }
+      .fotos-creadoras {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpeg" alt="Logo Tienda Blanco y Negro" />
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    <nav class="menu-desplegable" id="menu">
+      <ul>
+        <li><a href="inicio.html"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a href="tienda.html"><i class="fas fa-store"></i> Tienda</a></li>
+        <li><a href="reservas.html"><i class="fas fa-clock"></i> Reservas</a></li>
+        <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        <li><a href="creadores.html" class="active"><i class="fas fa-users"></i> Creadoras</a></li>
+        <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor-creadoras">
+    <section class="presentacion">
+      <h2><i class="fas fa-user-friends"></i> Conoce a las Creadoras</h2>
+      <p>
+        Somos dos estudiantes apasionadas de la carrera de Informática en la Universidad Tecnológica del Cibao Oriental (UTECO), 
+        comprometidas con la innovación y el emprendimiento digital. Hemos creado la tienda <strong>Blanco y Negro</strong> con el propósito de fusionar 
+        moda y tecnología en una experiencia única para el usuario.
+      </p>
+    </section>
+
+    <!-- Sección de fotos -->
+    <section class="fotos-creadoras">
+      <div class="foto-creadora">
+        <img src="img/1.jpeg" alt="Foto de Creadora 1" />
+        <h4><i class="fas fa-user"></i> </h4>
+        <p><i class="fas fa-graduation-cap"></i>Silveria Belen Cruz,Estudiante de Informática en UTECO</p>
+      </div>
+      <div class="foto-creadora">
+        <img src="img/2.jpeg" alt="Foto de Creadora 2" />
+        <h4><i class="fas fa-user"></i> </h4>
+        <p><i class="fas fa-graduation-cap"></i> Yemny Rodriguez,Estudiante de Informática en UTECO</p>
+      </div>
+    </section>
+
+    <section class="vision">
+      <h3><i class="fas fa-eye"></i> Visión</h3>
+      <p>
+        Ser una tienda de referencia nacional en moda digital, destacándonos por nuestra creatividad, compromiso 
+        con el cliente y constante innovación, mientras empoderamos a más mujeres en el mundo tecnológico y emprendedor.
+      </p>
+    </section>
+
+    <section class="valores">
+      <h3><i class="fas fa-hand-holding-heart"></i> Valores</h3>
+      <ul>
+        <li><strong>Innovación:</strong> Siempre buscamos formas nuevas de mejorar.</li>
+        <li><strong>Responsabilidad:</strong> Nos tomamos en serio cada proyecto y cada cliente.</li>
+        <li><strong>Pasión:</strong> Amamos lo que hacemos y lo reflejamos en cada detalle.</li>
+        <li><strong>Trabajo en equipo:</strong> El éxito es el resultado de nuestra colaboración.</li>
+        <li><strong>Empoderamiento femenino:</strong> Creemos en el liderazgo de las mujeres en tecnología.</li>
+      </ul>
+    </section>
+
+    <section class="biografia">
+      <h3><i class="fas fa-book"></i> Bibliografía</h3>
+      <p>Referencias utilizadas en la elaboración del proyecto:</p>
+      <ul>
+        <li>Materiales educativos de la Universidad UTECO.</li>
+        <li>Guías de desarrollo web .</li>
+        <li>Documentación de Font Awesome  para componentes web.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Blanco y Negro. Creado por estudiantes de UTECO.</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("abierto");
+    }
+  </script>
+</body>
+</html>

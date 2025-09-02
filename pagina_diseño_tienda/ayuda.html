@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayuda - Blanco y Negro</title>
+  <link rel="stylesheet" href="css.js/estilos.css" />
+  <link rel="stylesheet" href="css.js/ayuda.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpeg" alt="Logo Tienda Blanco y Negro" />
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <nav class="menu-desplegable" id="menu">
+      <ul>
+        <li><a href="inicio.html"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a href="tienda.html"><i class="fas fa-store"></i> Tienda</a></li>
+        <li><a href="reservas.html"><i class="fas fa-clock"></i> Reservas</a></li>
+        <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        <li><a href="miembro.html"><i class="fas fa-users"></i> Miembros</a></li>
+        <li><a href="ayuda.html" class="active"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenido-ayuda">
+    <h1>¿Necesitas ayuda?</h1>
+    <p>
+      Aquí encontrarás respuestas a las preguntas más frecuentes y soporte para
+      cualquier inconveniente relacionado con nuestra tienda.
+    </p>
+
+    <section class="faq">
+      <h2>Preguntas Frecuentes</h2>
+      <div class="pregunta">
+        <h3>¿Cómo puedo realizar una reserva?</h3>
+        <p>
+          Para reservar , visita la sección <a href="reservas.html">Reservas</a>, selecciona la fecha y hora deseada y sigue los pasos para confirmar.
+        </p>
+      </div>
+      <div class="pregunta">
+        <h3>¿Cuál es el horario de atención?</h3>
+        <p>
+          Nuestro horario es de lunes a sábado de 10:00 am a 9:00 pm y domingo de 11:00 am a 8:00 pm.
+        </p>
+      </div>
+      <div class="pregunta">
+        <h3>¿Puedo cambiar o cancelar una reserva?</h3>
+        <p>
+          Sí, para cambiar o cancelar tu reserva, contacta con nuestro soporte vía WhatsApp o correo electrónico.
+        </p>
+      </div>
+      <div class="pregunta">
+        <h3>¿Dónde están ubicados?</h3>
+        <p>
+          Estamos en Cotuí. Para más detalles, revisa la sección <a href="contacto.html">Contacto</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="soporte">
+      <h2>Contacta con Soporte</h2>
+      <p>
+        Si necesitas ayuda personalizada, no dudes en comunicarte con nosotros:
+      </p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/18496546965" target="_blank">8888888</a></li>
+        <li>Email: <a href="mailto:soporte@blanconegroymas.com">soporte@blanconegroymas.com</a></li>
+        <li>Instagram: <a href="https://instagram.com/blanconegroymas" target="_blank">@blanconegroymas</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="whatsapp">
+    <a href="https://wa.me/18496546965" target="_blank">
+      <img
+        src="https://img.icons8.com/color/96/000000/whatsapp--v1.png"
+        alt="WhatsApp"
+      />
+    </a>
+  </div>
+
+  <div class="arriba" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">
+    ↑
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.classList.toggle("visible");
+    }
+  </script>
+</body>
+</html>

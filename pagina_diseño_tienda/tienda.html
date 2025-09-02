@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda - Blanco y Negro</title>
+  <link rel="stylesheet" href="css.js/estilos"/>
+  <link rel="stylesheet" href="css.js/tienda.css"/>
+</head>
+<body>
+  <head>
+ 
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+ 
+</head>
+
+    <head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+      </head>
+      
+
+      <header>
+        <div class="logo">
+          <img src="img/logo.jpeg" alt="Logo Tienda Blanco y Negro" />
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <nav class="menu-desplegable" id="menu">
+          <ul>
+            <li><a href="inicio.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="tienda.html"><i class="fas fa-store"></i> Tienda</a></li>
+            <li><a href="reservas.html"><i class="fas fa-clock"></i> Reservas</a></li>
+            <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        <li><a href="miembro.html" class="active"><i class="fas fa-users"></i> Miembros</a></li>
+                <li><a href="creadores.html" class="active"><i class="fas fa-users"></i> Creadoras</a></li>
+
+            <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+          </ul>
+        </nav>
+      </header>
+      
+
+  <section class="titulo-productos">
+    <h2>Todos los Productos</h2>
+  </section>
+
+  <main class="productos">
+    <!-- Productos normales -->
+    <div class="producto">
+      <img src="img/blanca1.jpeg" alt="Vestido Blanco" />
+      <h3>Vestido Blanco</h3>
+      <p>$50</p>
+      <button class="btn" onclick="agregarAlCarrito('Vestido Blanco', 50)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/negro1.jpeg" alt="Camisa Negra" />
+      <h3>Camisa Negra</h3>
+      <p>$35</p>
+      <button class="btn" onclick="agregarAlCarrito('Camisa Negra', 35)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/blanca2.jpeg" alt="Falda Blanca" />
+      <h3>Falda Blanca</h3>
+      <p>$40</p>
+      <button class="btn" onclick="agregarAlCarrito('Falda Blanca', 40)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/negro2.jpeg" alt="Pantalón Negro" />
+      <h3>Pantalón Negro</h3>
+      <p>$45</p>
+      <button class="btn" onclick="agregarAlCarrito('Pantalón Negro', 45)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="img/conjuto1.jpeg" alt="Conjunto B&N" />
+      <h3>Conjunto B&amp;N</h3>
+      <p>$60</p>
+      <button class="btn" onclick="agregarAlCarrito('Conjunto B&N', 60)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <div class="etiqueta-descuento">-20%</div>
+      <img src="img/vestido1.jpeg" alt="Vestido Blanco con descuento" />
+      <h3>Vestido Blanco</h3>
+      <p><span class="precio-original">$62</span> <span class="precio-descuento">$50</span></p>
+      <button class="btn" onclick="agregarAlCarrito('Vestido Blanco', 50)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <div class="etiqueta-descuento">-15%</div>
+      <img src="img/cuero1.jpeg" alt="Chaqueta de cuero" />
+      <h3>Chaqueta de cuero</h3>
+      <p><span class="precio-original">$140</span> <span class="precio-descuento">$120</span></p>
+      <button class="btn" onclick="agregarAlCarrito('Chaqueta de cuero', 120)">Agregar</button>
+    </div>
+
+   
+    
+
+    <main class="productos">
+        <div class="boton-pago">
+          <button class="btn-grande" onclick="mostrarFormulario()">
+            <i class="fas fa-shopping-cart"></i> Carrito
+          </button>
+        </div>
+      
+        
+       
+        </section>
+      </main>
+      
+    <!-- Productos exclusivos -->
+    <section class="exclusivo" id="miembro">
+      <h2>Miembros Exclusivos</h2>
+      <div class="producto">
+        <img src="img/traje1.jpeg" alt="Traje Premium" />
+        <h3>Traje Premium</h3>
+        <p>$120</p>
+        <button disabled class="btn-desactivado">Solo para miembros</button>
+      </div>
+
+      <div class="producto">
+        <img src="img/gala1.jpeg" alt="Vestido de Gala" />
+        <h3>Vestido de Gala</h3>
+        <p>$150</p>
+        <button disabled class="btn-desactivado">Solo para miembros</button>
+      </div>
+      <p class="mensaje-miembro">Hazte miembro para acceder a estos productos exclusivos.</p>
+    </section>
+  </main>
+
+ <div id="formulario-pago" class="modal oculto">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarFormulario()">&times;</span>
+    <h2>Formulario de Pago</h2>
+
+    <div id="resumen-carrito">
+      <h3>Artículos en tu carrito:</h3>
+      <ul id="lista-carrito"></ul>
+      <p>Total: $<span id="total">0</span></p>
+    </div>
+
+    <form onsubmit="return procesarPago(event)">
+      <div class="form-icono">
+        <i class="fas fa-user"></i>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required />
+      </div>
+
+      <div class="form-icono">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" name="email" placeholder="Correo electrónico" required />
+      </div>
+
+      <div class="form-icono">
+        <i class="fas fa-map-marker-alt"></i>
+        <input type="text" id="direccion" name="direccion" placeholder="Dirección" required />
+      </div>
+
+      <div class="form-icono">
+        <i class="fas fa-credit-card"></i>
+        <input
+          type="text"
+          id="tarjeta"
+          name="tarjeta"
+          placeholder="Número de tarjeta"
+          maxlength="16"
+          pattern="\d{16}"
+          title="16 dígitos numéricos"
+          required
+        />
+      </div>
+<div id="formulario-vercarrito" class="modal oculto">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarVerCarrito()">&times;</span>
+    <h2>Tu Carrito</h2>
+
+    <div id="resumen-vercarrito">
+      <h3>Artículos en tu carrito:</h3>
+      <ul id="lista-vercarrito"></ul>
+      <p>Total: $<span id="total-vercarrito">0</span></p>
+    </div>
+
+    <button class="btn-grande" onclick="cerrarVerCarrito()">
+      <i class="fas fa-times"></i> Cerrar
+    </button>
+  </div>
+</div>
+
+
+
+    <div class="boton-pago">
+  <button class="btn-grande" onclick="mostrarCarrito()">
+    <i class="fas fa-eye"></i> Ver Carrito
+  </button>
+  <button class="btn-grande" onclick="mostrarFormulario()">
+    <i class="fas fa-shopping-cart"></i> Finalizar Compra
+  </button>
+</div>
+
+
+
+
+  <script>
+    let carrito = [];
+
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("abierto");
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      alert(`${nombre} ha sido agregado al carrito.`);
+    }
+
+    function mostrarFormulario() {
+      const modal = document.getElementById("formulario-pago");
+      const lista = document.getElementById("lista-carrito");
+      const total = document.getElementById("total");
+
+      lista.innerHTML = "";
+      let totalCarrito = 0;
+
+      carrito.forEach(producto => {
+        const item = document.createElement("li");
+        item.textContent = `${producto.nombre} - $${producto.precio}`;
+        lista.appendChild(item);
+        totalCarrito += producto.precio;
+      });
+
+      total.textContent = totalCarrito.toFixed(2);
+      modal.classList.remove("oculto");
+    }
+
+    function cerrarFormulario() {
+      document.getElementById("formulario-pago").classList.add("oculto");
+    }
+
+    function procesarPago(event) {
+      event.preventDefault();
+      alert("Pago procesado correctamente. ¡Gracias por tu compra!");
+      carrito = [];
+      cerrarFormulario();
+      return false;
+    }
+    function mostrarCarrito() {
+  const modal = document.getElementById("formulario-vercarrito");
+  const lista = document.getElementById("lista-vercarrito");
+  const total = document.getElementById("total-vercarrito");
+
+  lista.innerHTML = "";
+  let totalCarrito = 0;
+
+  if (carrito.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "Tu carrito está vacío.";
+    lista.appendChild(item);
+  } else {
+    carrito.forEach(producto => {
+      const item = document.createElement("li");
+      item.textContent = `${producto.nombre} - $${producto.precio}`;
+      lista.appendChild(item);
+      totalCarrito += producto.precio;
+    });
+  }
+
+  total.textContent = totalCarrito.toFixed(2);
+  modal.classList.remove("oculto");
+}
+
+function cerrarVerCarrito() {
+  document.getElementById("formulario-vercarrito").classList.add("oculto");
+}
+
+
+  
+
+function mostrarFormulario() {
+  const modal = document.getElementById("formulario-pago");
+  const lista = document.getElementById("lista-carrito");
+  const total = document.getElementById("total");
+
+  lista.innerHTML = "";
+  let totalCarrito = 0;
+
+  carrito.forEach((producto, index) => {
+    const item = document.createElement("li");
+    item.textContent = `${producto.nombre} - $${producto.precio}`;
+
+    // Botón para eliminar el producto
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "✖";
+    btnEliminar.style.marginLeft = "10px";
+    btnEliminar.style.color = "red";
+    btnEliminar.style.cursor = "pointer";
+
+    btnEliminar.onclick = () => {
+      eliminarDelCarrito(index);
+    };
+
+    item.appendChild(btnEliminar);
+    lista.appendChild(item);
+
+    totalCarrito += producto.precio;
+  });
+
+  total.textContent = totalCarrito.toFixed(2);
+  modal.classList.remove("oculto");
+}
+
+function eliminarDelCarrito(indice) {
+  carrito.splice(indice, 1);  // Elimina 1 producto en la posición indice
+  mostrarFormulario();        // Actualiza la lista y total luego de eliminar
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+/* estilos.css */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #fff;
+    color: #222;
+    line-height: 1.5;
+  }
+  
+  /* Header y menú */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .logo img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+  }
+  
+  .menu-btn {
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    display: none; /* oculto en desktop */
+  }
+  
+  nav.menu-desplegable {
+    display: flex;
+  }
+  
+  nav.menu-desplegable ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+  
+  nav.menu-desplegable ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: background-color 0.3s ease;
+    border-radius: 4px;
+  }
+  
+  nav.menu-desplegable ul li a:hover {
+    background-color: #444;
+  }
+  
+  /* Para móviles: menú desplegable vertical */
+  @media (max-width: 768px) {
+    .menu-btn {
+      display: block;
+    }
+    
+    nav.menu-desplegable {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: #000;
+      flex-direction: column;
+      width: 200px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      border-radius: 0 0 0 10px;
+    }
+    
+    nav.menu-desplegable.abierto {
+      max-height: 500px;
+      padding: 10px 0;
+    }
+    
+    nav.menu-desplegable ul {
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 15px;
+    }
+  }
+  
+  /* Main - Productos */
+  main.productos {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+  }
+  
+  /* Tarjeta de producto */
+  .producto {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+  
+  .producto:hover {
+    transform: translateY(-5px);
+  }
+  
+  .producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .producto h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #111;
+  }
+  
+  .producto p {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: #555;
+  }
+  
+  /* Botones */
+  .btn, .btn-grande {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  
+  .btn:hover, .btn-grande:hover {
+    background-color: #444;
+  }
+  
+  /* Botones desactivados */
+  .btn-desactivado {
+    background-color: #555;
+    cursor: not-allowed;
+    color: #ccc;
+  }
+  
+  /* Etiqueta de descuento */
+  .etiqueta-descuento {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #e53935;
+    color: #fff;
+    padding: 5px 10px;
+    font-weight: 700;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    z-index: 10;
+  }
+  
+  /* Precio con descuento */
+  .precio-original {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 8px;
+  }
+  
+  .precio-descuento {
+    color: #e53935;
+    font-weight: 700;
+  }
+  
+  /* Sección exclusivo */
+  .exclusivo {
+    grid-column: 1 / -1;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+  }
+  
+  .exclusivo h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: #000;
+  }
+  
+  .mensaje-miembro {
+    text-align: center;
+    margin-top: 15px;
+    font-style: italic;
+    color: #777;
+  }
+  
+  /* Botón finalizar compra */
+  .boton-pago {
+    text-align: center;
+    margin: 20px 0;
+  }
+  
+  .boton-pago .btn-grande {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* espacio entre icono y texto */
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .boton-pago .btn-grande:hover {
+    background-color: #555;
+  }
+  
+  
+  /* Modal formulario */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+  }
+  
+  .modal.oculto {
+    display: none;
+  }
+  
+  .modal-contenido {
+    background-color: #fff;
+    width: 90%;
+    max-width: 450px;
+    padding: 25px 30px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  .modal-contenido h2 {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    user-select: none;
+  }
+  
+  /* Lista carrito dentro del modal */
+  #lista-carrito {
+    list-style: disc;
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+  
+  #total {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  
+  /* Formulario dentro del modal */
+  form label {
+    display: block;
+    margin: 12px 0 5px 0;
+    font-weight: 600;
+  }
+  
+  form input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  form button[type="submit"] {
+    margin-top: 20px;
+  }
+  
+  /* Scroll suave para anclas */
+  html {
+    scroll-behavior: smooth;
+  }
+  .titulo-productos {
+    max-width: 1200px;
+    margin: 20px auto 10px auto; /* espacio arriba y abajo */
+    padding: 0 20px;
+    text-align: center;
+  }
+  
+  .titulo-productos h2 {
+    font-size: 2rem;
+    color: #000;
+    font-weight: 700;
+  }
+  /* CSS para inputs con ícono */
+.form-icono {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.form-icono i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+}
+
+.form-icono input {
+  width: 100%;
+  padding: 10px 12px 10px 36px; /* espacio izquierdo para el icono */
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-contenido {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.oculto {
+  display: none;
+}
+
+.cerrar {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}

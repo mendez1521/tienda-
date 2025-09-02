@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Blanco y Negro</title>
+  <link rel="stylesheet" href="css.js/estilos.css">
+</head>
+<body>
+    <head>
+        <!-- Otras etiquetas meta y título -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <!-- Tus estilos CSS -->
+      </head>
+
+    <header>
+        <div class="logo">
+          <img src="img/logo.jpeg" alt="Logo Tienda Blanco y Negro" />
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <nav class="menu-desplegable" id="menu">
+          <ul>
+            <li><a href="inicio.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="tienda.html"><i class="fas fa-store"></i> Tienda</a></li>
+            <li><a href="reservas.html"><i class="fas fa-clock"></i> Reservas</a></li>
+            <li><a href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a></li>
+        <li><a href="miembro.html" class="active"><i class="fas fa-users"></i> Miembros</a></li>
+                <li><a href="creadores.html" class="active"><i class="fas fa-users"></i> Creadoras</a></li>
+
+            <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+          </ul>
+        </nav>
+      </header>
+      
+  <!-- IMAGEN PRINCIPAL -->
+  <div>
+    <img src="img/fondo1.jpeg" alt="Tienda" class="img-principal">
+  </div>
+
+  <!-- SECCIÓN MIEMBRO -->
+  <div class="miembro" id="miembro">
+    <h2>CONVIÉRTETE EN MIEMBRO<br>DE NUESTRA COMUNIDAD</h2>
+    <button class="btn-miembro">Convertirse En Miembro</button>
+  </div>
+
+<!-- CARRUSEL -->
+<div class="carrusel">
+    <div class="carrusel-inner">
+      <img class="img-carrusel" src="img/blanca1.jpeg" alt="Promo 1">
+      <img class="img-carrusel" src="img/negro1.jpeg" alt="Promo 2">
+      <img class="img-carrusel" src="img/negro2.jpeg" alt="Promo 3">
+      <img class="img-carrusel" src="img/blanca2.jpeg" alt="Promo 4">
+    </div>
+  </div>
+  
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <span class="cerrar" onclick="cerrarPopup()">×</span>
+    <img id="popup-img" src="" alt="Imagen Ampliada">
+  </div>
+  
+  
+  <!-- HORARIOS Y CONTACTO -->
+  <div class="info">
+    <h3 id="horario">Blanco Negro y Más</h3>
+    <p>La combinación perfecta entre moda y elegancia</p>
+
+    <div class="horario"><span>Lunes</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Martes</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Miércoles</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Jueves</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Viernes</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Sábado</span><span>10:00 am - 9:00 pm</span></div>
+    <div class="horario"><span>Domingo</span><span>11:00 am - 8:00 pm</span></div>
+
+    <div class="contacto" id="contacto">
+      <p>📍 cotui</p>
+      <p>📞 </p>
+      <p>📸 @blanconegroymas</p>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="whatsapp">
+    <a href="https://wa.me/18496546965" target="_blank">
+      <img src="https://img.icons8.com/color/96/000000/whatsapp--v1.png" alt="WhatsApp">
+    </a>
+  </div>
+
+  <!-- FLECHA ARRIBA -->
+  <div class="arriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">↑</div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.classList.toggle('visible');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto - Blanco y Negro</title>
+  <link rel="stylesheet" href="css.js/estilos.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    /* Estilos específicos para la página de contacto */
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: Arial, sans-serif;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #111;
+      font-weight: 700;
+    }
+    .contact-info,
+    .form-container {
+      background: #f7f7f7;
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .contact-info p {
+      font-size: 1.1rem;
+      margin: 0.6rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info p i {
+      color: #444;
+      font-size: 1.3rem;
+      width: 28px;
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      padding: 0.6rem 0.8rem;
+      border: 1.8px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #555;
+      outline: none;
+    }
+    textarea {
+      min-height: 120px;
+    }
+    button[type="submit"] {
+      background-color: #222;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button[type="submit"]:hover {
+      background-color: #555;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      main {
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpeg" alt="Logo Tienda Blanco y Negro" />
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <nav class="menu-desplegable" id="menu">
+      <ul>
+        <li><a href="inicio.html"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a href="tienda.html"><i class="fas fa-store"></i> Tienda</a></li>
+        <li><a href="reservas.html"><i class="fas fa-clock"></i> Reservas</a></li>
+        <li><a href="contacto.html" class="active"><i class="fas fa-envelope"></i> Contacto</a></li>
+        <li><a href="miembro.html"><i class="fas fa-users"></i> Miembros</a></li>
+                <li><a href="creadores.html" class="active"><i class="fas fa-users"></i> Creadoras</a></li>
+
+        <li><a href="ayuda.html"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contacto</h1>
+
+    <section class="contact-info">
+      <p><i class="fas fa-map-marker-alt"></i> Dirección: Calle Principal, Cotuí</p>
+      <p><i class="fas fa-phone"></i> Teléfono: <a href="tel:+18496546965"> 88888888</a></p>
+      <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@blanconegro.com">info@blanconegro.com</a></p>
+      <p><i class="fas fa-clock"></i> Horario: Lunes a Sábado, 10:00 am - 9:00 pm; Domingo 11:00 am - 8:00 pm</p>
+      <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/18496546965" target="_blank">88888888</a></p>
+      <p><i class="fab fa-instagram"></i> Instagram: <a href="https://instagram.com/blanconegroymas" target="_blank">@blanconegroymas</a></p>
+      <p><i class="fas fa-globe"></i> Sitio web: <a href="https://www.blanconegro.com" target="_blank">www.blanconegro.com</a></p>
+    </section>
+
+    <section class="form-container">
+      <h2>Envíanos un mensaje</h2>
+      <form action="mailto:info@blanconegro.com" method="post" enctype="text/plain" onsubmit="return validarFormulario()">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="Tu email" required />
+
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" name="asunto" placeholder="Motivo del mensaje" required />
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="whatsapp" style="position: fixed; bottom: 20px; right: 20px;">
+    <a href="https://wa.me/18496546965" target="_blank" aria-label="WhatsApp">
+      <img
+        src="https://img.icons8.com/color/96/000000/whatsapp--v1.png"
+        alt="WhatsApp"
+        width="56"
+        height="56"
+      />
+    </a>
+  </div>
+
+  <div class="arriba" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });" style="cursor:pointer; font-size: 2rem; position: fixed; bottom: 90px; right: 30px; background: #222; color:#fff; padding: 8px 12px; border-radius: 6px;">
+    ↑
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      menu.classList.toggle('visible');
+    }
+
+    function validarFormulario() {
+      // Validación sencilla, puedes mejorarla
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !email || !asunto || !mensaje) {
+        alert('Por favor, completa todos los campos antes de enviar.');
+        return false;
+      }
+
+      // Validar formato de email simple
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Por favor, ingresa un correo electrónico válido.');
+        return false;
+      }
+
+      alert('¡Mensaje enviado! Nos pondremos en contacto contigo pronto.');
+      return true;
+    }
+  </script>
+</body>
+</html>
